@@ -30,6 +30,8 @@ jobs:
         run: npm ci
 
       - name: Lint and build
+        env:
+          VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ secrets.VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
         run: npm run build
 
       - name: Upload build
