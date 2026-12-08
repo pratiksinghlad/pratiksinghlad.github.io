@@ -11,6 +11,23 @@
     "linkedin": "https://www.linkedin.com/in/pratiksinghlad",
     "llms": "https://pratiksinghlad.github.io/llms.txt"
   },
+  "tools": [
+    {
+      "label": "JSON to Anything",
+      "line": "Convert JSON privately",
+      "url": "https://pratiksinghlad.github.io/json-to-anything/"
+    },
+    {
+      "label": "PDF Online",
+      "line": "Merge PDFs in browser",
+      "url": "https://pratiksinghlad.github.io/pdf-online/"
+    },
+    {
+      "label": "@pratikpsl/agent-skills",
+      "line": "AI agent skills CLI",
+      "url": "https://www.npmjs.com/package/@pratikpsl/agent-skills"
+    }
+  ],
   "principles": [
     { "label": "AI-Native", "line": "Models in the work" },
     { "label": "Builder", "line": "Ships software" },

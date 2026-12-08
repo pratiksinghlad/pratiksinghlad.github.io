@@ -1,4 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
+import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import Atom from "lucide-react/icons/atom";
 import Bot from "lucide-react/icons/bot";
 import Braces from "lucide-react/icons/braces";
@@ -8,13 +9,16 @@ import Code from "lucide-react/icons/code";
 import Container from "lucide-react/icons/container";
 import Database from "lucide-react/icons/database";
 import FileCode from "lucide-react/icons/file-code";
+import FileJson from "lucide-react/icons/file-json";
+import FileStack from "lucide-react/icons/file-stack";
 import Hexagon from "lucide-react/icons/hexagon";
 import Leaf from "lucide-react/icons/leaf";
 import Mail from "lucide-react/icons/mail";
 import Server from "lucide-react/icons/server";
 import Sparkles from "lucide-react/icons/sparkles";
+import Terminal from "lucide-react/icons/terminal";
 import Workflow from "lucide-react/icons/workflow";
-import type { TechId } from "../data/portfolio";
+import type { TechId, ToolId } from "../data/portfolio";
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -36,14 +40,32 @@ const MARKS: Record<TechId, IconComponent> = {
   cicd: Workflow,
 };
 
+const TOOL_MARKS: Record<ToolId, IconComponent> = {
+  "json-to-anything": FileJson,
+  "pdf-online": FileStack,
+  "agent-skills": Terminal,
+};
+
 export function TechMark({ id }: { id: TechId }) {
-  const Icon = MARKS[id];
-  if (!Icon) return null;
+  return <MarkIcon icon={MARKS[id]} />;
+}
+
+export function ToolMark({ id }: { id: ToolId }) {
+  return <MarkIcon icon={TOOL_MARKS[id]} />;
+}
+
+function MarkIcon({ icon }: { icon: IconComponent | undefined }) {
+  if (!icon) return null;
+  const Icon = icon;
   return <Icon className="icon" aria-hidden="true" />;
 }
 
 export function EmailIcon() {
   return <Mail className="icon" aria-hidden="true" />;
+}
+
+export function ExternalArrowIcon() {
+  return <ArrowUpRight className="icon tool-arrow" aria-hidden="true" />;
 }
 
 export function GitHubIcon() {
