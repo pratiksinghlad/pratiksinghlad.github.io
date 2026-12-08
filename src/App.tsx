@@ -3,6 +3,7 @@ import { Identity } from "./components/Identity";
 import { MotionToggle } from "./components/MotionToggle";
 import { Principles } from "./components/Principles";
 import { TechStack } from "./components/TechStack";
+import { Tools } from "./components/Tools";
 import { EmailIcon } from "./components/icons";
 import { CONTACT_LABEL, contactHref } from "./data/portfolio";
 import { useMotionPause } from "./useMotionPause";
@@ -41,6 +42,7 @@ export default function App() {
           onHover={spot.hoverTech}
           onToggle={spot.toggleTech}
         />
+        <Tools />
       </main>
     </div>
   );

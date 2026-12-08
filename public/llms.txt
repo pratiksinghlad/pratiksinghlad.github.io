@@ -47,3 +47,9 @@ Pratik Singh Lad builds software with AI models, typed web stacks, and cloud del
 - Docker
 - K8
 - CI/CD
+
+## Tools
+
+- JSON to Anything: Convert JSON privately. https://pratiksinghlad.github.io/json-to-anything/
+- PDF Online: Merge PDFs in browser. https://pratiksinghlad.github.io/pdf-online/
+- @pratikpsl/agent-skills: AI agent skills CLI. https://www.npmjs.com/package/@pratikpsl/agent-skills

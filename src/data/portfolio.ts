@@ -5,13 +5,14 @@ const PHOTO_FILE = "profile_picture_icon.jpg";
 
 export const PHOTO_WIDTH = 574;
 export const PHOTO_HEIGHT = 592;
-export const PHOTO_PATH = `images/${PHOTO_FILE}`;
-export const EMAIL = "pratiklad9625@gmail.com";
+const PHOTO_PATH = `images/${PHOTO_FILE}`;
+const EMAIL = "pratiklad9625@gmail.com";
 export const GITHUB_URL = "https://github.com/pratiksinghlad";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/pratiksinghlad";
 export const CONTACT_LABEL = "Hire/contact me";
 export const LINKEDIN_LABEL = "LinkedIn";
 export const GITHUB_LABEL = "GitHub";
+export const NEW_TAB_LABEL = "opens in a new tab";
 
 export const TECH_STACK = [
   { id: "ai-llm", label: "AI/LLM", mark: "#6D5EF5" },
@@ -33,6 +34,33 @@ export const TECH_STACK = [
 
 export type TechItem = (typeof TECH_STACK)[number];
 export type TechId = TechItem["id"];
+
+export const TOOLS = [
+  {
+    id: "json-to-anything",
+    label: "JSON to Anything",
+    line: "Convert JSON privately",
+    href: "https://pratiksinghlad.github.io/json-to-anything/",
+    mark: "#149eca",
+  },
+  {
+    id: "pdf-online",
+    label: "PDF Online",
+    line: "Merge PDFs in browser",
+    href: "https://pratiksinghlad.github.io/pdf-online/",
+    mark: "#243552",
+  },
+  {
+    id: "agent-skills",
+    label: "@pratikpsl/agent-skills",
+    line: "AI agent skills CLI",
+    href: "https://www.npmjs.com/package/@pratikpsl/agent-skills",
+    mark: "#3178c6",
+  },
+] as const;
+
+export type ToolItem = (typeof TOOLS)[number];
+export type ToolId = ToolItem["id"];
 
 const ALL_TECH_IDS: readonly TechId[] = TECH_STACK.map((item) => item.id);
 
@@ -113,7 +141,7 @@ function asset(path: string): string {
   return `${import.meta.env.BASE_URL}${path}`;
 }
 
-export function techIdsFor(principleId: string | null): ReadonlySet<TechId> | null {
+function techIdsFor(principleId: string | null): ReadonlySet<TechId> | null {
   if (principleId === null) return null;
   const principle = PRINCIPLES.find((item) => item.id === principleId);
   if (!principle) return null;

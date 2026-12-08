@@ -44,7 +44,9 @@ button {
   background:
     linear-gradient(165deg, var(--glass-shine) 0%, transparent 38%) padding-box,
     linear-gradient(180deg, var(--glass-top), var(--glass-bottom)) padding-box;
-  box-shadow: var(--glass-sheen), var(--glass-shade), var(--glass-hairline), var(--glass-ring), var(--glass-lift);
+  box-shadow:
+    var(--glass-sheen), var(--glass-shade), var(--glass-hairline), var(--glass-ring),
+    var(--glass-lift);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   color: var(--ink);
@@ -255,7 +257,8 @@ main {
 }
 
 .principles,
-.tech-grid {
+.tech-grid,
+.tools-grid {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -357,17 +360,21 @@ main {
   gap: 8px;
 }
 
+.tech-item,
+.tool-link {
+  --glass-tint-top: color-mix(in srgb, var(--mark) 18%, white);
+  --glass-tint-bottom: color-mix(in srgb, var(--mark) 34%, white);
+  --glass-tint-edge: color-mix(in srgb, var(--mark) 28%, rgba(255, 255, 255, 0.62));
+  --glass-tint-ring: 0 0 0 1px color-mix(in srgb, var(--mark) 34%, transparent);
+  --glass-tint-shadow: 0 8px 16px color-mix(in srgb, var(--mark) 32%, transparent);
+}
+
 .tech-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 48px;
   margin: 0;
-  --glass-tint-top: color-mix(in srgb, var(--mark) 18%, white);
-  --glass-tint-bottom: color-mix(in srgb, var(--mark) 34%, white);
-  --glass-tint-edge: color-mix(in srgb, var(--mark) 28%, rgba(255, 255, 255, 0.62));
-  --glass-tint-ring: 0 0 0 1px color-mix(in srgb, var(--mark) 34%, transparent);
-  --glass-tint-shadow: 0 8px 16px color-mix(in srgb, var(--mark) 32%, transparent);
   padding: 6px 12px 6px 10px;
   border-radius: 999px;
   transition:
@@ -379,7 +386,8 @@ main {
     box-shadow 0.18s ease;
 }
 
-.tech-item .icon {
+.tech-item .icon,
+.tool-link .icon {
   width: 20px;
   height: 20px;
   color: var(--mark);
@@ -401,7 +409,8 @@ main {
 }
 
 .tech-item.is-lit,
-.tech-item[aria-pressed="true"] {
+.tech-item[aria-pressed="true"],
+.tool-link:focus-visible {
   --glass-top: var(--glass-tint-top);
   --glass-bottom: var(--glass-tint-bottom);
   --glass-rim: var(--glass-tint-edge);
@@ -414,6 +423,75 @@ main {
   @media (prefers-reduced-motion: no-preference) {
     animation: pop 0.4s ease;
   }
+}
+
+.tools-section {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.tools-grid li {
+  display: flex;
+  min-width: 0;
+}
+
+.tool-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    translate 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.tool-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tool-label {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.tool-line {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.tool-link .tool-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
 }
 
 .actions,
@@ -501,7 +579,9 @@ main {
 
   .tech-item:hover,
   .tech-item:focus-visible,
-  .tech-item[aria-pressed="true"] {
+  .tech-item[aria-pressed="true"],
+  .tool-link:hover,
+  .tool-link:focus-visible {
     translate: 0 -2px;
     --glass-top: var(--glass-tint-top);
     --glass-bottom: var(--glass-tint-bottom);
@@ -512,7 +592,9 @@ main {
   }
 
   .tech-item:hover .icon,
-  .tech-item:focus-visible .icon {
+  .tech-item:focus-visible .icon,
+  .tool-link:hover .icon:not(.tool-arrow),
+  .tool-link:focus-visible .icon:not(.tool-arrow) {
     transform: scale(1.16) rotate(-8deg);
   }
 
@@ -525,6 +607,11 @@ main {
     translate: 0 -2px;
   }
 
+  .tool-link:hover .tool-arrow,
+  .tool-link:focus-visible .tool-arrow {
+    transform: translate(2px, -2px);
+  }
+
   .action:active {
     translate: 0 0;
     box-shadow: none;
@@ -533,6 +620,10 @@ main {
 
 @media (min-width: 760px) {
   .principles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tools-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -546,18 +637,22 @@ main {
 @media (min-width: 1080px) and (min-height: 640px) {
   .app {
     min-height: 100dvh;
-    height: auto;
-    --stack-gap: 2dvh;
+    height: 100dvh;
+    --stack-gap: 1.6dvh;
     padding: max(2.5dvh, env(safe-area-inset-top)) max(3%, env(safe-area-inset-right))
-      max(5dvh, env(safe-area-inset-bottom)) max(3%, env(safe-area-inset-left));
+      max(2.5dvh, env(safe-area-inset-bottom)) max(3%, env(safe-area-inset-left));
   }
 
+  main,
   .principles-section,
   .principles {
-    flex: 1 0 auto;
-    min-height: min-content;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .principles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -631,13 +726,32 @@ main {
     width: 16px;
     height: 16px;
   }
+
+  .tool-link {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .tool-link .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tool-label {
+    font-size: 0.86rem;
+  }
+
+  .tool-line {
+    font-size: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .principle,
   .tech-item,
   .action,
-  .profile-photo {
+  .profile-photo,
+  .tool-link {
     transition-property:
       color, background-color, background, border-color, box-shadow, opacity, outline-color;
   }
@@ -651,7 +765,11 @@ main {
   .action:hover,
   .action:focus-visible,
   .identity:hover .profile-photo,
-  .tech-item:hover .icon {
+  .tech-item:hover .icon,
+  .tool-link:hover,
+  .tool-link:focus-visible,
+  .tool-link:hover .icon,
+  .tool-link:focus-visible .icon {
     transform: none;
     translate: none;
     scale: 1;

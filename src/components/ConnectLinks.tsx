@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
-import { GITHUB_LABEL, GITHUB_URL, LINKEDIN_LABEL, LINKEDIN_URL } from "../data/portfolio";
+import {
+  GITHUB_LABEL,
+  GITHUB_URL,
+  LINKEDIN_LABEL,
+  LINKEDIN_URL,
+  NEW_TAB_LABEL,
+} from "../data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./icons";
-
-const NEW_TAB_LABEL = "opens in a new tab";
 
 export function ConnectLinks() {
   return (

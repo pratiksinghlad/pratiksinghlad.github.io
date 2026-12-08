@@ -16,13 +16,13 @@ export function PrincipleScene({ id }: { id: string }) {
 
 function AgentsScene() {
   return (
-    <span className="scene scene-agents" aria-hidden="true">
+    <span className="scene" aria-hidden="true">
       <svg className="control-stage" viewBox="0 0 220 120">
         <line className="floor" x1="16" y1="108" x2="208" y2="108" />
-        <Signal className="signal-a" d="M52 64 Q 76 46 100 91" />
+        <Signal d="M52 64 Q 76 46 100 91" />
         <Signal className="signal-b" d="M52 64 Q 104 40 140 91" />
         <Signal className="signal-c" d="M52 64 Q 140 36 178 91" />
-        <Agent className="agent-a" x={108} />
+        <Agent x={108} />
         <Agent className="agent-b" x={148} />
         <Agent className="agent-c" x={186} />
         <Guide />
@@ -31,23 +31,32 @@ function AgentsScene() {
   );
 }
 
-function Signal({ className, d }: { className: string; d: string }) {
+function named(base: string, extra: string | undefined): string {
+  if (!extra) return base;
+  return `${base} ${extra}`;
+}
+
+function Signal({ className, d }: { className?: string; d: string }) {
   return (
     <>
-      <path className={`link ${className}`} d={d} />
-      <circle className={`command ${className}`} r="2.5" style={{ offsetPath: `path('${d}')` }} />
+      <path className={named("link", className)} d={d} />
+      <circle
+        className={named("command", className)}
+        r="2.5"
+        style={{ offsetPath: `path('${d}')` }}
+      />
     </>
   );
 }
 
-function Agent({ className, x }: { className: string; x: number }) {
+function Agent({ className, x }: { className?: string; x: number }) {
   return (
     <g transform={`translate(${x} 108)`}>
-      <g className={`agent ${className}`}>
+      <g className={named("agent", className)}>
         <circle className="ack" cx="0" cy="-28" r="4.6" />
         <circle className="bot-antenna" cx="0" cy="-28" r="2.2" />
         <path d="M0 -26v3.2" className="bot-stem" />
-        <rect className="bot-body" x="-8" y="-22" width="16" height="10" rx="2.2" />
+        <rect x="-8" y="-22" width="16" height="10" rx="2.2" />
         <circle className="bot-eye" cx="-3.2" cy="-17.2" r="1.15" />
         <circle className="bot-eye" cx="3.2" cy="-17.2" r="1.15" />
         <rect x="-6" y="-12" width="4.2" height="12" rx="1.4" />
@@ -75,7 +84,7 @@ function Guide() {
 
 function BuilderScene() {
   return (
-    <span className="scene scene-build" aria-hidden="true">
+    <span className="scene" aria-hidden="true">
       <span className="editor">
         <span className="editor-top">
           <span />
@@ -83,7 +92,7 @@ function BuilderScene() {
           <span />
         </span>
         <span className="editor-body">
-          <span className="code">
+          <span>
             <span className="code-line" />
             <span className="code-line code-line-mid" />
             <span className="code-line code-line-short" />
@@ -100,7 +109,7 @@ function BuilderScene() {
 
 function SolverScene() {
   return (
-    <span className="scene scene-solver" aria-hidden="true">
+    <span className="scene" aria-hidden="true">
       <svg className="scene-svg" viewBox="0 0 120 64">
         <path className="puzzle-base" d="M18 16H50V26H42V38H50V48H18Z" />
         <g className="puzzle-piece">
@@ -114,7 +123,7 @@ function SolverScene() {
 
 function ThinkScene() {
   return (
-    <span className="scene scene-think" aria-hidden="true">
+    <span className="scene" aria-hidden="true">
       <span className="scale">
         <span className="beam">
           <span className="pan pan-left">
@@ -135,7 +144,7 @@ function AgileScene() {
   return (
     <span className="scene scene-agile" aria-hidden="true">
       <span className="board">
-        <span className="lane lane-todo" />
+        <span className="lane" />
         <span className="lane lane-doing" />
         <span className="lane lane-done" />
         <span className="ticket" />
@@ -149,7 +158,7 @@ function AgileScene() {
 
 function LearnerScene() {
   return (
-    <span className="scene scene-learn" aria-hidden="true">
+    <span className="scene" aria-hidden="true">
       <span className="book">
         <span className="leaf leaf-left" />
         <span className="leaf leaf-right" />
