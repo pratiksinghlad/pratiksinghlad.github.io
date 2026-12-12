@@ -628,6 +628,12 @@ main {
   }
 }
 
+@media (min-width: 1080px) {
+  .app {
+    width: 90%;
+  }
+}
+
 @media (min-width: 1080px) and (max-height: 639px) {
   .principles {
     grid-template-columns: repeat(6, minmax(0, 1fr));
